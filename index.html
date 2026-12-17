@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why do buses always come in pairs?</title>
+  <meta name="description" content="Drive 4 buses around a tiny city loop and watch them bunch into pairs all by themselves. Plain HTML, CSS and JavaScript.">
+  <meta property="og:title" content="Why do buses always come in pairs?">
+  <meta property="og:description" content="Drive 4 buses around a tiny circle and watch them clump together for no obvious reason.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Why do buses always come in pairs?">
+  <meta name="twitter:description" content="Drive 4 buses around a tiny circle and watch them clump together for no obvious reason.">
+  <meta name="theme-color" content="#0f1115">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23171b22'/%3E%3Ccircle cx='10' cy='16' r='5' fill='%23ffd166'/%3E%3Ccircle cx='21' cy='16' r='5' fill='%236cb6ff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo"><i></i><i></i><i></i><i></i></span>Bus Pairs</div>
+  <div class="top-btns">
+    <button id="reset-all" type="button">Reset</button>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <h1>Why do buses always come in pairs?</h1>
+    <p>You wait 20 minutes. Then two buses show up at once. Drive the loop and see it happen.</p>
+  </section>
+
+  <div class="cols">
+    <div>
+      <div class="card">
+        <div class="card-top"><span>The city loop</span><span class="dim">4 buses · 8 stops</span></div>
+        <canvas id="map" aria-label="Circle map with four buses driving around and passengers waiting at stops"></canvas>
+        <div class="legend">
+          <span><i class="pdot"></i>waiting people</span>
+          <span><i class="arc"></i>bunched pair</span>
+          <span class="dim2">tap a bus = select · tap a stop = +6 people</span>
+        </div>
+      </div>
+
+      <div class="card controls">
+        <div class="card-top"><span>Pick a bus</span><span class="dim" id="sel-label">Bus 1 selected</span></div>
+        <div class="chips" id="chips"></div>
+        <div class="tools">
+          <button class="primary" id="boost-btn" type="button">Boost</button>
+          <button id="hold-btn" type="button">Hold at next stop</button>
+          <button id="crowd-btn" type="button">Add crowd</button>
+        </div>
+        <p class="msg" id="msg">Tap a stop to add 6 people. Tap a bus to select it.</p>
+      </div>
+    </div>
+
+    <div class="right">
+      <h2>It's not bad luck. It's a feedback loop.</h2>
+      <p>A bus that is a little late finds more people waiting. More people take longer to board, so it leaves even later.</p>
+      <p>The bus behind it finds almost nobody. It barely stops, so it catches up. Soon the two are driving together.</p>
+      <div class="loop">
+        <div><b>bus ahead</b> → more people → longer stop → <b>even later</b></div>
+        <div><b>bus behind</b> → fewer people → shorter stop → <b>catches up</b></div>
+      </div>
+      <p class="note">Bus companies call this bunching. They hate it. Try to stop it here.</p>
+      <ul class="try">
+        <li><b>Boost</b> the back bus and watch it slam into the one ahead.</li>
+        <li><b>Add crowd</b> and watch the next bus get stuck at that stop.</li>
+        <li><b>Hold</b> the right bus to split a pair. Can you keep them apart?</li>
+      </ul>
+
+      <div class="card stats">
+        <div class="card-top"><span>Bunching</span><span class="status" id="status">Nicely spread out</span></div>
+        <div class="track"><div class="fill" id="bunch-bar"></div></div>
+        <div class="stat-row"><span>Closest gap</span><b id="gap-val">90°</b><span class="dim">ideal is 90°</span></div>
+        <div class="bus-list" id="bus-list"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span>Built with plain HTML, CSS and JavaScript for the Hour of AI Explorables challenge.</span>
+  <span>No images. No libraries. Everything runs in your browser.</span>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
